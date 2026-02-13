@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulwama Tribute - शहीदों को नमन</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffecd2, #ffffff, #d2f0d2);
+}
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 50px 20px 20px 20px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+#flagCanvas { position: absolute; top:0; left:0; width:100%; height:400px; z-index:0;}
+.hero h1 {
+    font-size: 2.8rem;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.7);
+    color: white; 
+    z-index:2; 
+    position: relative; 
+    margin:10px 0;
+}
+.hero p { 
+    font-size: 1.2rem; 
+    color:white; 
+    z-index:2; 
+    position: relative; 
+    text-shadow:1px 1px 8px rgba(0,0,0,0.6);
+}
+.tribute {
+    position: relative;
+    padding: 0;
+    margin-top: -20px;
+    background: none;
+    margin: 0 auto;
+    max-width: 1000px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    min-height: 500px;
+}
+.army-bg {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: url('armySalute.png') center center / cover no-repeat;
+    z-index:0;
+    opacity:0.7;
+}
+.tribute-content {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.0);
+    padding: 20px 15px;
+    border-radius: 12px;
+}
+.names-container {
+    width: 25%;
+    margin: 0 auto;
+    height:180px; 
+    overflow:hidden; 
+    position:relative; 
+    border-radius:10px; 
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2); 
+    border:1px solid #ddd;
+}
+.names-container ul {
+    list-style:none; 
+    padding:0 20px; 
+    margin:0; 
+    position:absolute; 
+    width:100%; 
+    animation:scrollUp 25s linear infinite;
+}
+.names-container li {padding:8px 0; font-size:1.1rem; border-bottom:1px solid #eee;}
+@keyframes scrollUp {from{top:100%;} to{top:-100%;}}
+.silence-section, .message-section {text-align:center; margin-top:30px;}
+button {padding:10px 20px; font-size:1rem; border:none; border-radius:8px; cursor:pointer; transition:0.2s ease;}
+button:hover {transform: scale(1.05);}
+.silence-section button { background:#D32F2F; color:white; }
+.message-section button { background:#1976D2; color:white; }
+textarea {width:90%; max-width:700px; height:100px; padding:10px; margin-top:10px; font-size:1rem; border-radius:8px; border:1px solid #ccc;}
+.user-message {margin-top:15px; background:#f9f9f9; padding:10px; border-radius:8px; position:relative;}
+.user-message .like-btn {position:absolute; top:8px; right:8px; background:#ff5722; color:white; border:none; padding:4px 7px; border-radius:4px;}
+footer {text-align:center; padding:15px; margin-top:40px; background:#fff;}
+footer p {margin: 5px 0;}
+@media(max-width:600px){
+    .hero h1{font-size:2rem;}
+    .hero p{font-size:1rem;}
+    .names-container {width: 90%;}  /* Mobile-friendly width */
+}
+
+/* ====== SIDE VIDEOS ADDED (NO DESIGN CHANGE) ====== */
+.side-video {
+    position: fixed;
+    top: 120px;
+    width: 220px;
+    z-index: 1;
+}
+.side-video.left { left: 10px; }
+.side-video.right { right: 10px; }
+.side-video video {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Mobile me neeche shift */
+@media(max-width:1100px){
+    .side-video {
+        position: static;
+        width: 90%;
+        margin: 20px auto;
+        display: block;
+        text-align: center;
+    }
+    .names-container {width:90%;}
+}
+
+@media(max-width:600px){
+    .hero h1{font-size:2rem;}
+    .hero p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT VIDEO -->
+<div class="side-video left">
+    <video controls loop>
+        <source src="b_day.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- RIGHT VIDEO -->
+<div class="side-video right">
+    <video controls loop>
+        <source src="b_day.mp4" type="video/mp4">
+    </video>
+</div>
+
+<canvas id="flagCanvas"></canvas>
+
+<section class="hero">
+    <h1>हम नमन करते हैं Pulwama के शहीदों को</h1>
+    <p style="font-size:1.5rem;">
+    <span style="font-weight: bold; padding:4px 6px; border-radius:3px;">14 फरवरी 2019</span> 
+    <span style="font-weight:bold; color:black; margin-left:5px;">Black Day</span> को 40 वीर CRPF जवानों ने सर्वोच्च बलिदान दिया।
+</p>
+</section>
+
+<div class="tribute">
+    <div class="army-bg"></div>
+    <div class="tribute-content">
+        <h2>शहीदों के नाम</h2>
+        <div class="names-container">
+            <ul>
+                <li>Naseer Ahmad</li>
+                <li>Sukhjinder Singh</li>
+                <li>Jaimal Singh</li>
+                <li>Rohitash Lamba</li>
+                <li>Tilak Raj</li>
+                <li>Vijay Soreng</li>
+                <li>Vasantha Kumar VV</li>
+                <li>Subramaniam G</li>
+                <li>Manoja Kumar Behera</li>
+                <li>GD Guru H</li>
+                <li>Narayan Lal Gurjar</li>
+                <li>Mahesh Kumar</li>
+                <li>Pradeep Kumar</li>
+                <li>Hemraj Meena</li>
+                <li>PK Sahoo</li>
+                <li>Ramesh Yadav</li>
+                <li>Sanjay Rajput</li>
+                <li>Koushal Kumar Rawat</li>
+                <li>Pradeep Singh</li>
+                <li>Shyam Babu</li>
+                <li>Ajit Kumar Azad</li>
+                <li>Maninder Singh Attri</li>
+                <li>Bablu Santra</li>
+                <li>Ashvni Kumar Kaochi</li>
+                <li>Rathod Nitin Shivaji</li>
+                <li>Bhagirathi Singh</li>
+                <li>Virendra Singh</li>
+                <li>Awadhesh Kumar Yadav</li>
+                <li>Ratan Kumar Thakur</li>
+                <li>Pankaj Kumar Tripathi</li>
+                <li>Jeet Ram</li>
+                <li>Amit Kumar</li>
+                <li>Vijay Kr. Mourya</li>
+                <li>Kulwinder Singh</li>
+                <li>Maneswar Bsumatari</li>
+                <li>Mohan Lal</li>
+                <li>Sanjay Kumar Sinha</li>
+                <li>Ram Vakeel</li>
+                <li>Sudeep Biswas</li>
+                <li>Sivachandran</li>
+            </ul>
+        </div>
+
+        <div class="silence-section">
+            <h2>1 मिनट का मौन</h2>
+            <button id="startSilence">शुरू करें</button>
+            <p id="countdown"></p>
+        </div>
+
+        <div class="message-section">
+            <h2>अपनी भावना साझा करें</h2>
+            <textarea id="userMessage" placeholder="यहाँ लिखें..."></textarea><br>
+            <button onclick="submitMessage()">साझा करें</button>
+            <div id="messagesContainer"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Tribute to the Brave CRPF Soldiers | भारत माता की जय </p>
+    <p style="font-size:0.9rem; color:#555;">
+        इस पेज को बनाया हैं: <strong>ANGAD KUMAR MISHRA</strong><br>
+        संस्थान: <strong>NATIONAL BOARD OF COMPUTER EDUCATION (NBCE) </strong><br>
+        पता: <strong>KICHHA, UDHAM SINGH NAGAR, UTTARAKHAND</strong>
+    </p>
+</footer>
+
+<script>
+// Silence Timer
+let timer;
+document.getElementById("startSilence").addEventListener("click", ()=>{
+    let t = 60;
+    document.getElementById("countdown").textContent = "समय शेष: 60 सेकंड";
+    clearInterval(timer);
+    timer = setInterval(()=>{
+        t--;
+        document.getElementById("countdown").textContent = "समय शेष: " + t + " सेकंड";
+        if(t<=0){clearInterval(timer); document.getElementById("countdown").textContent="मौन समाप्त। जय हिन्द 🇮🇳";}
+    },1000);
+});
+
+// Messages + Likes
+const container = document.getElementById("messagesContainer");
+function loadMessages(){
+    const msgs = JSON.parse(localStorage.getItem("PulwamaMessages")) || [];
+    container.innerHTML="";
+    msgs.reverse().forEach(m=>addMsgDOM(m));
+}
+function addMsgDOM(obj){
+    const div = document.createElement("div");
+    div.className="user-message";
+    div.innerHTML=`<p>${obj.text}</p><button class="like-btn">❤️ ${obj.likes}</button>`;
+    div.querySelector(".like-btn").addEventListener("click",()=>{
+        obj.likes++; div.querySelector(".like-btn").textContent=`❤️ ${obj.likes}`; saveAll();
+    });
+    container.prepend(div);
+}
+function saveAll(){
+    const msgs=[];
+    container.querySelectorAll(".user-message").forEach(d=>{
+        const text=d.querySelector("p").textContent;
+        const likes=parseInt(d.querySelector(".like-btn").textContent.replace('❤️ ',''));
+        msgs.push({text, likes});
+    });
+    localStorage.setItem("PulwamaMessages",JSON.stringify(msgs.reverse()));
+}
+function submitMessage(){
+    const txt=document.getElementById("userMessage").value.trim();
+    if(!txt) return alert("कृपया लिखें");
+    addMsgDOM({text:txt, likes:0}); saveAll();
+    document.getElementById("userMessage").value="";
+}
+window.onload=loadMessages;
+
+// Tiranga Flag Animation
+const flagCanvas = document.getElementById('flagCanvas');
+const flagCtx = flagCanvas.getContext('2d');
+flagCanvas.width = window.innerWidth;
+flagCanvas.height = 400;
+
+let t=0;
+let chakraAngle=0;
+
+function drawChakra(cx,cy,radius,angle){
+    flagCtx.save();
+    flagCtx.translate(cx,cy);
+    flagCtx.rotate(angle);
+    flagCtx.shadowColor='rgba(0,0,0,0.3)';
+    flagCtx.shadowBlur=5;
+    flagCtx.strokeStyle='#000080';
+    flagCtx.lineWidth=2;
+    flagCtx.beginPath();
+    flagCtx.arc(0,0,radius,0,2*Math.PI);
+    flagCtx.stroke();
+    for(let i=0;i<24;i++){
+        const a=i*Math.PI/12;
+        const x=radius*Math.cos(a);
+        const y=radius*Math.sin(a);
+        flagCtx.beginPath();
+        flagCtx.moveTo(0,0);
+        flagCtx.lineTo(x,y);
+        flagCtx.stroke();
+    }
+    flagCtx.beginPath();
+    flagCtx.arc(0,0,radius*0.1,0,2*Math.PI);
+    flagCtx.fillStyle='#000080';
+    flagCtx.fill();
+    flagCtx.restore();
+}
+
+function drawFlag(){
+    const w = flagCanvas.width;
+    const h = flagCanvas.height;
+    const stripeHeight = h/3;
+    flagCtx.clearRect(0,0,w,h);
+
+    const colors=['#FF9933','#FFFFFF','#138808'];
+    for(let y=0;y<3;y++){
+        flagCtx.fillStyle=colors[y];
+        for(let x=0;x<w;x++){
+            let offset=Math.sin(x/60+t*2)*6 + Math.sin(x/30+t*1.5)*4 + Math.sin(x/15+t*3)*2 + Math.random()*1;
+            flagCtx.fillRect(x,y*stripeHeight+offset,1,stripeHeight);
+        }
+    }
+
+    drawChakra(w/2,h/2,stripeHeight/2.2,chakraAngle);
+
+    t+=0.02;
+    chakraAngle+=0.02;
+    requestAnimationFrame(drawFlag);
+}
+drawFlag();
+</script>
+</body>
+</html>
